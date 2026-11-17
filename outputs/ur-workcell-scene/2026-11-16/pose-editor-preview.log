@@ -1,0 +1,36 @@
+Motphys profiler initialized: disabled
+2026-11-16T08:50:22.646757Z  WARN mjcf_parser: These fields are not support yet, will be ignored:
+In file: /home/ubuntu/ysh/Code/URSim/assets/robots/ur/ur10e/ur10e.xml :
+  option@integrator at line: 4
+  material@shininess at line: 8
+  material@specular at line: 8
+2026-11-16T08:50:22.646884Z  WARN mjcf2msd::compile::body::light: TargetBodyCom not supported yet. falling back to TargetBody
+2026-11-16T08:50:22.647389Z  WARN mjcf_parser: These fields are not support yet, will be ignored:
+In file: /home/ubuntu/ysh/Code/URSim/assets/robots/grippers/robotiq_2f85/2f85.xml :
+  option@cone at line: 4
+  option@impratio at line: 4
+2026-11-16T08:50:22.648803Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T08:50:22.648827Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T08:50:22.648853Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T08:50:22.648872Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T08:50:22.648889Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T08:50:22.648907Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+Applied initial joint positions for ur10e: [0.0, -1.5707963267948966, 1.5707963267948966, -1.5707963267948966, -1.5707963267948966, 0.0] rad
+Applied initial joint positions for ur3e: [1.727, -2.55, -1.27, -0.8, -1.08, 0.0] rad
+2026-11-16T08:50:22.875438Z  INFO bevy_diagnostic::system_information_diagnostics_plugin::internal: SystemInfo { os: "Linux (Ubuntu 24.04)", kernel: "6.17.0-35-generic", cpu: "Intel(R) Core(TM) Ultra 7 270K Plus", core_count: "24", memory: "62.2 GiB" }
+2026-11-16T08:50:22.995300Z  INFO bevy_render::renderer: AdapterInfo { name: "NVIDIA GeForce RTX 5080", vendor: 4318, device: 11266, device_type: DiscreteGpu, device_pci_bus_id: "0000:02:00.0", driver: "NVIDIA", driver_info: "595.71.05", backend: Vulkan, subgroup_min_size: 32, subgroup_max_size: 32, transient_saves_memory: false }
+2026-11-16T08:50:23.160861Z  WARN bevy_asset::server::loaders: Duplicate AssetLoader registered for Asset type `bevy_image::image::Image` with extensions `["png", "jpg", "jpeg"]`. Loader must be specified in a .meta file in order to load assets of this type with these extensions.
+2026-11-16T08:50:23.183685Z  INFO bevy_pbr::cluster: GPU clustering is supported on this device.
+2026-11-16T08:50:23.183724Z  INFO bevy_render::batching::gpu_preprocessing: GPU preprocessing is fully supported on this device.
+2026-11-16T08:50:23.184086Z  INFO bevy_egui::render: Using bindless_mode_array_size 16 (Device maximum 1048576)
+2026-11-16T08:50:23.184363Z  INFO bevy_winit::system: Creating new window Motrix Sim 0.10.0 (66v0)
+2026-11-16T08:50:23.184484Z  INFO winit::platform_impl::linux::x11::window: Guessed window scale factor: 1
+2026-11-16T08:50:23.235005Z  INFO motrixapp::io::render: total 29 materials loaded.
+2026-11-16T08:50:23.254441Z  INFO motrixapp::scene: WorldModel and 1 instances spawned
+2026-11-16T08:50:23.254470Z  INFO bevy_common_toolkit::scene: Clear exist scenes
+2026-11-16T08:50:23.255028Z  INFO motrix_viewer::viewer: Syncing managed data to scene using WorldData flow
+2026-11-16T08:50:23.255078Z  INFO motrix_viewer::viewer::transform_sync: Data updated in MotrixSim, visuals will sync automatically
+2026-11-16T08:50:23.255081Z  INFO motrix_viewer::viewer: Successfully synced managed data using UI flow
+2026-11-16T08:54:40.405100Z  INFO bevy_window::system: No windows are open, exiting
+2026-11-16T08:54:40.405194Z  INFO bevy_winit::system: Closing window 66v0
+Showing provisional layout only; robot poses are not lab measurements.

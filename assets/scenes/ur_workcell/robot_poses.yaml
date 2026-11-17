@@ -1,0 +1,14 @@
+schema: ursim.preview_robot_poses.v1
+preview_only: true
+units:
+  length: m
+  angle: deg
+poses:
+  ur10e:
+    x_m: 0.4875
+    y_m: -0.2875
+    yaw_deg: 0.0
+  ur3e:
+    x_m: -0.625
+    y_m: -0.35
+    yaw_deg: 180.0

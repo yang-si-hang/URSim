@@ -1,0 +1,31 @@
+Motphys profiler initialized: disabled
+2026-11-16T09:01:25.718379Z  WARN mjcf_parser: These fields are not support yet, will be ignored:
+In file: /home/ubuntu/ysh/Code/URSim/assets/robots/ur/ur10e/ur10e.xml :
+  option@integrator at line: 4
+  material@shininess at line: 8
+  material@specular at line: 8
+2026-11-16T09:01:25.718529Z  WARN mjcf2msd::compile::body::light: TargetBodyCom not supported yet. falling back to TargetBody
+2026-11-16T09:01:25.846748Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T09:01:25.846761Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T09:01:25.846763Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T09:01:25.846765Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T09:01:25.846767Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T09:01:25.846769Z  WARN urdf2msd::convert::joint: joint velocity limit is not supported yet
+2026-11-16T09:01:25.886061Z  WARN mjcf_parser: These fields are not support yet, will be ignored:
+In file: /home/ubuntu/ysh/Code/URSim/assets/robots/grippers/robotiq_2f85/2f85.xml :
+  option@cone at line: 4
+  option@impratio at line: 4
+PATH_OK optical_table: assets/objects/optical_table/optical_table.xml
+PATH_OK ur10e: assets/robots/ur/ur10e/ur10e.xml
+PATH_OK ur10e_disc_mount: assets/objects/fixtures/ur10e_disc_mount/ur10e_disc_mount.xml
+PATH_OK ur3e: assets/robots/ur/ur3e/ur3e.urdf
+PATH_OK ur3e_disc_mount: assets/objects/fixtures/ur3e_disc_mount/ur3e_disc_mount.xml
+PATH_OK robotiq_2f85: assets/robots/grippers/robotiq_2f85/2f85.xml
+LOAD_OK ur10e: assets/robots/ur/ur10e/ur10e.xml
+LOAD_OK ur3e: assets/robots/ur/ur3e/ur3e.urdf
+LOAD_OK robotiq_2f85: assets/robots/grippers/robotiq_2f85/2f85.xml
+LOAD_OK optical_table: assets/objects/optical_table/optical_table.xml
+LOAD_OK ur10e_disc_mount: assets/objects/fixtures/ur10e_disc_mount/ur10e_disc_mount.xml
+LOAD_OK ur3e_disc_mount: assets/objects/fixtures/ur3e_disc_mount/ur3e_disc_mount.xml
+LOAD_OK gemini336: assets/sensors/orbbec/gemini336/gemini336.urdf
+LOAD_OK gemini305: assets/sensors/orbbec/gemini305/gemini305.urdf

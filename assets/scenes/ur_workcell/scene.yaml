@@ -1,0 +1,112 @@
+# URSim-owned scene parameter manifest. This is not a MotrixSim-native scene file.
+schema: ursim.scene_parameters.v1
+runtime:
+  name: MotrixSim
+  version: 0.10.0
+units:
+  length: m
+  angle: rad
+world:
+  frame: lab
+  origin: floor_projection_of_table_center
+  axis_convention: x_along_1_5m_edge__y_along_1_0m_edge__z_up
+layout:
+  actual_poses: xy_confirmed_orientation_pending
+  preview_only: true # Temporary for visualization; never interpret as measured lab poses.
+  preview_pose_config: robot_poses.yaml
+
+entities:
+  - id: optical_table
+    kind: support_surface
+    asset: ../../objects/optical_table/optical_table.xml
+    dimensions:
+      length: 1.5
+      width: 1.0
+      thickness: 0.2
+      top_surface_height: 0.8 # Confirmed as floor-to-top-surface height.
+    hole_grid:
+      thread: M6
+      type: through_hole
+      diameter: 0.006
+      pitch: 0.025
+      count_along_length: 58
+      count_along_width: 38
+      edge_margin_to_hole_center_m: [0.0375, 0.0375]
+    supports: none
+    appearance:
+      top: polished_metal
+      sides: black_matte_coating
+      bottom: black_matte_coating
+      hole_walls: black_matte_coating
+    pose_in_world:
+      translation_m: [0.0, 0.0, 0.8]
+      rotation_rpy_rad: [0.0, 0.0, 0.0]
+
+  - id: ur10e
+    kind: robot
+    asset: ../../robots/ur/ur10e/ur10e.xml
+    mounted_on: ur10e_disc_mount
+    appearance: anodized_aluminum
+    confirmed_base_xy_on_table_m: [0.4875, -0.2875]
+    base_rotation_rpy_rad: null
+    initial_joint_positions_rad:
+      [
+        0.0,
+        -1.5707963267948966,
+        1.5707963267948966,
+        -1.5707963267948966,
+        -1.5707963267948966,
+        0.0,
+      ]
+    base_pose_on_table: null
+    preview_pose_on_table:
+      translation_m: [0.4875, -0.2875, 0.02]
+      rotation_rpy_rad: [0.0, 0.0, 0.0]
+
+  - id: ur10e_disc_mount
+    kind: mounting_fixture
+    asset: ../../objects/fixtures/ur10e_disc_mount/ur10e_disc_mount.xml
+    mounted_on: optical_table
+    mounts_robot: ur10e
+    appearance: anodized_aluminum
+    dimensions:
+      diameter: 0.32
+      thickness: 0.02
+    preview_pose_on_table:
+      translation_m: [0.4875, -0.2875, 0.0]
+      rotation_rpy_rad: [0.0, 0.0, 0.0]
+
+  - id: ur3e
+    kind: robot
+    asset: ../../robots/ur/ur3e/ur3e.urdf
+    mounted_on: ur3e_disc_mount
+    appearance: anodized_aluminum
+    confirmed_base_xy_on_table_m: [-0.625, -0.35]
+    base_rotation_rpy_rad: null
+    initial_joint_positions_rad: [1.727, -2.55, -1.27, -0.8, -1.08, 0.0]
+    base_pose_on_table: null
+    preview_pose_on_table:
+      translation_m: [-0.625, -0.35, 0.02]
+      rotation_rpy_rad: [0.0, 0.0, 3.141592653589793]
+
+  - id: ur3e_disc_mount
+    kind: mounting_fixture
+    asset: ../../objects/fixtures/ur3e_disc_mount/ur3e_disc_mount.xml
+    mounted_on: optical_table
+    mounts_robot: ur3e
+    appearance: anodized_aluminum
+    dimensions:
+      diameter: 0.2
+      thickness: 0.02 # Assumed from the user's "rear end 20 mm" description.
+    preview_pose_on_table:
+      translation_m: [-0.625, -0.35, 0.0]
+      rotation_rpy_rad: [0.0, 0.0, 3.141592653589793]
+
+  - id: robotiq_2f85
+    kind: end_effector
+    asset: ../../robots/grippers/robotiq_2f85/2f85.xml
+    connection: direct_to_flange
+    adapter_plate: none
+    parent_frame: ur10e.attachment_site
+    child_frame: robotiq_2f85.model_root
+    relative_transform: identity # Use the Menagerie attachment_site convention; validate the assembled model.
