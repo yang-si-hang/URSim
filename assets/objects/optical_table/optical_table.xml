@@ -1,0 +1,21 @@
+<mujoco model="ursim_optical_table">
+  <compiler meshdir="." angle="radian"/>
+  <asset>
+    <mesh name="tabletop_top" file="optical_table_top_58x38_m6_25mm.stl"/>
+    <mesh name="tabletop_body" file="optical_table_body_58x38_m6_25mm.stl"/>
+    <material name="polished_metal" rgba="0.72 0.75 0.78 1"/>
+    <material name="black_matte_coating" rgba="0.025 0.027 0.03 1"/>
+  </asset>
+  <worldbody>
+    <!-- Local origin is the center of the top surface; the tabletop extends downward. -->
+    <body name="optical_table">
+      <geom name="tabletop_polished_top_visual" type="mesh" mesh="tabletop_top"
+        material="polished_metal" contype="0" conaffinity="0" group="2"/>
+      <geom name="tabletop_black_coating_visual" type="mesh" mesh="tabletop_body"
+        material="black_matte_coating" contype="0" conaffinity="0" group="2"/>
+      <geom name="tabletop_collision_envelope" type="box" pos="0 0 -0.1"
+        size="0.75 0.5 0.1" group="3" rgba="0.32 0.35 0.38 0"
+        friction="0.8 0.1 0.1"/>
+    </body>
+  </worldbody>
+</mujoco>

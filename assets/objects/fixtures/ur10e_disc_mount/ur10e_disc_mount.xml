@@ -1,0 +1,17 @@
+<mujoco model="ur10e_disc_mount">
+  <compiler angle="radian"/>
+  <asset>
+    <material name="anodized_aluminum" rgba="0.58 0.61 0.65 1"/>
+  </asset>
+  <worldbody>
+    <!-- Local origin is the center of the mounting disc's bottom face. -->
+    <body name="ur10e_disc_mount">
+      <geom name="ur10e_disc_mount_visual" type="cylinder" pos="0 0 0.01"
+        size="0.16 0.01" material="anodized_aluminum"
+        contype="0" conaffinity="0" group="2"/>
+      <geom name="ur10e_disc_mount_collision" type="cylinder" pos="0 0 0.01"
+        size="0.16 0.01" rgba="0.62 0.64 0.67 0"
+        group="3" friction="0.8 0.1 0.1"/>
+    </body>
+  </worldbody>
+</mujoco>
