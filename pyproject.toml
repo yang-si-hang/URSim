@@ -1,0 +1,13 @@
+[project]
+name = "ursim"
+version = "0.1.0"
+description = "UR robot simulation assets and scenes for Motrixsim"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "motrixsim==0.10.0",
+    "PyYAML==6.0.3",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]

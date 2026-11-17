@@ -1,0 +1,45 @@
+# 项目文档索引
+
+- [README.md](README.md)：项目目标、目录概览和当前准备状态。
+- [AGENTS.md](AGENTS.md)：项目约束、工作流、产物路径和编码规范。
+- [CODE_RULES.md](CODE_RULES.md)：编码、设计与测试规范。
+- [wiki/AGENTS.md](wiki/AGENTS.md)：Wiki 目录结构、写作和维护规则。
+- [wiki/design/index.md](wiki/design/index.md)：设计文档入口。
+- [wiki/design/ur-simulation.md](wiki/design/ur-simulation.md)：设备范围、场景设计及资产使用约束。
+- [wiki/design/ur-control.md](wiki/design/ur-control.md)：UR10e 关节位置控制和 Robotiq 2F-85 命令语义。
+- [wiki/design/project-command.md](wiki/design/project-command.md)：项目环境、检查、控制、场景预览及资产处理命令说明。
+- [wiki/plan/index.md](wiki/plan/index.md)：实施计划入口。
+- [wiki/plan/import-robot-camera-assets.md](wiki/plan/import-robot-camera-assets.md)：UR、夹爪和相机资产导入计划及进度。
+- [wiki/plan/ur-workcell-scene.md](wiki/plan/ur-workcell-scene.md)：光学平台、末端夹爪安装和 UR 工作单元场景构建计划。
+- [wiki/research/index.md](wiki/research/index.md)：探索性调研文档入口。
+- [wiki/research/gemini-camera-assets.md](wiki/research/gemini-camera-assets.md)：Gemini 305/336 官方模型、网格、许可证及 MotrixSim 加载边界调研。
+- [wiki/research/optical-platform-assets.md](wiki/research/optical-platform-assets.md)：光学平台 CAD 候选、适用性和分发许可核实状态。
+- [assets/robots/ur/README.md](assets/robots/ur/README.md)：UR 机器人模型索引。
+- [assets/robots/grippers/README.md](assets/robots/grippers/README.md)：末端夹爪模型索引。
+- [assets/robots/grippers/robotiq_2f85/README.md](assets/robots/grippers/robotiq_2f85/README.md)：Robotiq 2F-85 模型说明。
+- [assets/robots/ur/ur10e/README.md](assets/robots/ur/ur10e/README.md)：UR10e 资产说明。
+- [assets/robots/ur/ur3e/README.md](assets/robots/ur/ur3e/README.md)：UR3e 官方源资产与 MotrixSim 派生 URDF 说明。
+- [assets/objects/README.md](assets/objects/README.md)：可复用场景物体资产说明。
+- [assets/objects/fixtures/README.md](assets/objects/fixtures/README.md)：UR10e 和 UR3e 圆盘安装夹具资产索引。
+- [assets/objects/fixtures/ur10e_disc_mount/README.md](assets/objects/fixtures/ur10e_disc_mount/README.md)：直径 320 mm、厚 20 mm 的 UR10e 夹具模型说明。
+- [assets/objects/fixtures/ur3e_disc_mount/README.md](assets/objects/fixtures/ur3e_disc_mount/README.md)：直径 200 mm、暂按厚 20 mm 建模的 UR3e 夹具模型说明。
+- [assets/objects/optical_table/README.md](assets/objects/optical_table/README.md)：实验室光学平台尺寸、孔阵列、金属顶面和哑光涂层外观说明。
+- [assets/common/README.md](assets/common/README.md)：共享材质、纹理等资源的目录约定。
+- [scripts/generate_optical_table_mesh.py](scripts/generate_optical_table_mesh.py)：可复现地生成顶面与涂层分离的 58 × 38 个 M6 通孔平台网格。
+- [assets/sensors/README.md](assets/sensors/README.md)：传感器共享资产索引。
+- [assets/sensors/orbbec/README.md](assets/sensors/orbbec/README.md)：Orbbec 相机共享资产索引。
+- [assets/sensors/orbbec/gemini336/README.md](assets/sensors/orbbec/gemini336/README.md)：Gemini 336 原始资产与派生 URDF 说明。
+- [assets/sensors/orbbec/gemini305/README.md](assets/sensors/orbbec/gemini305/README.md)：Gemini 305 原始资产与派生 URDF 说明。
+- [outputs/gemini336-import/2026-11-16/README.md](outputs/gemini336-import/2026-11-16/README.md)：Gemini 336 转换和 MotrixSim 0.10.0 验证记录。
+- [outputs/gemini305-import/2026-11-16/README.md](outputs/gemini305-import/2026-11-16/README.md)：Gemini 305 转换和 MotrixSim 0.10.0 验证记录。
+- [outputs/ur3e-import/2026-11-16/README.md](outputs/ur3e-import/2026-11-16/README.md)：UR3e 转换和 MotrixSim 0.10.0 验证记录。
+- [outputs/ur-position-control/2026-11-17/README.md](outputs/ur-position-control/2026-11-17/README.md)：UR10e 和 Robotiq 2F-85 位置控制集成验证记录。
+- [assets/scenes/ur_workcell/README.md](assets/scenes/ur_workcell/README.md)：UR 工作单元场景入口。
+- [assets/scenes/ur_workcell/scene.yaml](assets/scenes/ur_workcell/scene.yaml)：UR 工作单元场景参数清单；未知实验室参数保留待确认状态。
+- [assets/scenes/ur_workcell/robot_poses.yaml](assets/scenes/ur_workcell/robot_poses.yaml)：通过顶视图编辑器维护的用户可视化机器人预览位姿。
+- [scripts/README.md](scripts/README.md)：项目脚本索引。
+- [tasks/README.md](tasks/README.md)：任务配置目录约定和当前状态。
+- [tests/README.md](tests/README.md)：场景与资产检查目录约定和当前状态。
+- [scripts/view_ur_workcell_preview.py](scripts/view_ur_workcell_preview.py)：组装并显示含圆盘夹具的临时 UR 工作单元预览。
+- [scripts/control_ur10e.py](scripts/control_ur10e.py)：运行 UR10e 六关节目标角控制和 Robotiq 2F-85 0–255 开合命令。
+- [scripts/edit_robot_poses.py](scripts/edit_robot_poses.py)：启动本地顶视图摆位编辑器，拖动机器人夹具、调整朝向并保存预览配置。
