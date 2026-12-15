@@ -1,0 +1,35 @@
+# Recording setup for the turn_light_switch task.
+# Set the task duration and replace the action keyframes with the motion plan.
+schema: ursim.dataset_recording.v1
+task: turn_light_switch
+scene: tasks/turn_light_switch/scene.yaml
+robots: [ur10e, ur3e]
+
+simulation:
+  timestep_s: 0.002 # 500 Hz physics step required by the validated online computed-torque controller.
+  duration_s: 10.0 # End-to-end smoke test; integer multiple of timestep_s.
+
+robot_state_hz: 10
+action_hz: 10
+
+# This initial command only holds the UR10e home pose.
+# Add 10 Hz keyframes that perform the switch task after the action sequence is defined.
+actions:
+  - robot_id: ur10e
+    accept_at_sim_time_s: 0.0
+    joint_target_rad:
+      [
+        0.0,
+        -1.5707963267948966,
+        1.5707963267948966,
+        -1.5707963267948966,
+        -1.5707963267948966,
+        0.0,
+      ]
+    gripper_command: 0
+
+cameras:
+  - entity_id: ur3e_gemini336_sim_camera
+    image_hz: 10
+  - entity_id: ur10e_gemini336_sim_camera
+    image_hz: 10

@@ -1,0 +1,40 @@
+# Copy this file to a task directory and replace every REQUIRED value.
+schema: ursim.dataset_recording.v1
+record_torque: false # Optional; defaults to false. Enable only for torque diagnostics.
+task: REPLACE_WITH_TASK_NAME
+scene: assets/scenes/ur_workcell/scene.yaml
+robots: [ur10e, ur3e] # Record state for these IDs; actions may target only these robots.
+
+simulation:
+  timestep_s: null # REQUIRED: UR joint control requires 0.002 s.
+  duration_s: null # REQUIRED: must be an integer multiple of timestep_s.
+
+robot_state_hz: null # REQUIRED: robot state sample frequency.
+action_hz: null # REQUIRED: accepted robot command update frequency.
+
+# Commands are scheduled for acceptance at simulation-step boundaries.
+# The command payload is the accepted robot command, never a state delta.
+actions:
+  # UR10e actions include its gripper command. UR3e actions omit gripper_command.
+  - robot_id: ur10e
+    accept_at_sim_time_s: 0.0
+    joint_target_rad:
+      [
+        0.0,
+        -1.5707963267948966,
+        1.5707963267948966,
+        -1.5707963267948966,
+        -1.5707963267948966,
+        0.0,
+      ]
+    # Optional joint_velocity_rad_s and joint_acceleration_rad_s2 default to six zeros.
+    gripper_command: 0
+
+cameras:
+  - entity_id: ur3e_gemini336_sim_camera
+    image_hz: null # REQUIRED: image sample frequency. Camera selection is independent of robots.
+
+# To select the UR10e calibrated Gemini 336 camera instead, replace the camera entry above with:
+#  - entity_id: ur10e_gemini336_sim_camera
+#    image_hz: null
+# Use cameras: [] to disable image recording. Resolution and calibration come from the scene manifest.

@@ -1,0 +1,17 @@
+schema: ursim.dataset_recording.v1
+record_torque: false
+task: turn_light_switch
+scene: tasks/turn_light_switch/scene.yaml
+robots:
+  - ur10e
+simulation:
+  timestep_s: 0.002
+  duration_s: 1.9
+robot_state_hz: 10
+action_hz: 10
+cameras:
+  - entity_id: ur3e_gemini336_sim_camera
+    image_hz: 10
+  - entity_id: ur10e_gemini336_sim_camera
+    image_hz: 10
+motion_file: tasks/turn_light_switch/motion_cartesian_x_015.yaml
