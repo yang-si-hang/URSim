@@ -1,0 +1,32 @@
+{
+  "name": "socket",
+  "description": "A fixed-mount composite socket assembly with a limited, friction-loaded rocker switch.",
+  "asset_type": "composite_asset",
+  "category": "electrical_fixture",
+  "is_manipuland": false,
+  "placement_type": "floor",
+  "bounding_box_min": [-0.0429, -0.038937, -0.04322],
+  "bounding_box_max": [0.0429, 0.024937, 0.04278],
+  "dimensions_mm": {
+    "width": 85.8,
+    "depth": 63.874,
+    "height": 86.0
+  },
+  "articulated": true,
+  "source_files": [],
+  "version": "1.0.0",
+  "material": "mixed",
+  "complexity": 2,
+  "object_count": 11,
+  "joints": [
+    {
+      "name": "JNT_socket_switch",
+      "type": "hinge",
+      "axis": [1.0, 0.0, 0.0],
+      "range_rad": [-0.066323, 0.066323],
+      "initial_position_rad": 0.066323,
+      "frictionloss_nm": 0.07
+    }
+  ],
+  "notes": "Fixed-mount asset (fix semantics): the root body socket carries no joint, so the engine welds the shell to its parent and the shell never translates or rotates. The only movable part is the hinged child body B_socket_switch, limited to +/- 3.8 deg (+/- 0.066323 rad) by hard range limits. Startup qpos is +0.066323, showing +3.8 deg; qpos 0 reproduces the unrotated switch pose. The three bottom foot pads are excluded from both collision geometry and visualization in the derived runtime description; the original V_suction_cup.obj remains in the source asset directory without any runtime reference. V_socket_main_black is a separate visual mesh whose bounds span 5 mm along its local Y axis; this is the mesh dimension, not a verified manufacturer specification. Bounds are recalculated from the remaining collision primitives at the initial switch pose. No archived DCC source file is included in this runtime package."
+}

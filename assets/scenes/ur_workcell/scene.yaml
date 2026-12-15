@@ -11,8 +11,8 @@ world:
   origin: floor_projection_of_table_center
   axis_convention: x_along_1_5m_edge__y_along_1_0m_edge__z_up
 layout:
-  actual_poses: xy_confirmed_orientation_pending
-  preview_only: true # Temporary for visualization; never interpret as measured lab poses.
+  actual_poses: controller_base_confirmed_mount_height_derived
+  preview_only: false
   preview_pose_config: robot_poses.yaml
 
 entities:
@@ -48,20 +48,26 @@ entities:
     mounted_on: ur10e_disc_mount
     appearance: anodized_aluminum
     confirmed_base_xy_on_table_m: [0.4875, -0.2875]
-    base_rotation_rpy_rad: null
+    base_rotation_rpy_rad: [0.0, 0.0, -1.5707963267948966] # Confirmed UR base-frame yaw.
+    # RTDE Receive snapshot captured 2026-11-26 08:41 UTC; both robots were stationary.
     initial_joint_positions_rad:
       [
-        0.0,
-        -1.5707963267948966,
-        1.5707963267948966,
-        -1.5707963267948966,
-        -1.5707963267948966,
-        0.0,
+        -1.9924634138690394,
+        -1.7955056629576625,
+        -2.397252082824707,
+        -2.8192011318602503,
+        -0.7821844259845179,
+        3.7762229442596436,
       ]
-    base_pose_on_table: null
+    base_pose_on_table:
+      translation_m: [0.4875, -0.2875, 0.02]
+      rotation_rpy_rad: [0.0, 0.0, -1.5707963267948966]
+    controller_base_to_model_root:
+      translation_m: [0.0, 0.0, 0.0]
+      rotation_rpy_rad: [0.0, 0.0, 0.0]
     preview_pose_on_table:
       translation_m: [0.4875, -0.2875, 0.02]
-      rotation_rpy_rad: [0.0, 0.0, 0.0]
+      rotation_rpy_rad: [0.0, 0.0, -1.5707963267948966]
 
   - id: ur10e_disc_mount
     kind: mounting_fixture
@@ -74,20 +80,34 @@ entities:
       thickness: 0.02
     preview_pose_on_table:
       translation_m: [0.4875, -0.2875, 0.0]
-      rotation_rpy_rad: [0.0, 0.0, 0.0]
+      rotation_rpy_rad: [0.0, 0.0, -1.5707963267948966]
 
   - id: ur3e
     kind: robot
     asset: ../../robots/ur/ur3e/ur3e.urdf
     mounted_on: ur3e_disc_mount
-    appearance: anodized_aluminum
+    appearance: source_materials_preserved
     confirmed_base_xy_on_table_m: [-0.625, -0.35]
-    base_rotation_rpy_rad: null
-    initial_joint_positions_rad: [1.727, -2.55, -1.27, -0.8, -1.08, 0.0]
-    base_pose_on_table: null
+    base_rotation_rpy_rad: [0.0, 0.0, 1.5707963267948966] # Confirmed UR controller-base yaw; URDF root has a fixed pi yaw offset.
+    # RTDE Receive snapshot captured 2026-11-26 08:41 UTC; both robots were stationary.
+    initial_joint_positions_rad:
+      [
+        -0.205818001423971,
+        -1.868239542047018,
+        -2.1426842212677,
+        -1.0322941106608887,
+        -1.4975655714618128,
+        8.838644568120138,
+      ]
+    base_pose_on_table:
+      translation_m: [-0.625, -0.35, 0.02]
+      rotation_rpy_rad: [0.0, 0.0, 1.5707963267948966]
+    controller_base_to_model_root:
+      translation_m: [0.0, 0.0, 0.0]
+      rotation_rpy_rad: [0.0, 0.0, 3.141592653589793]
     preview_pose_on_table:
       translation_m: [-0.625, -0.35, 0.02]
-      rotation_rpy_rad: [0.0, 0.0, 3.141592653589793]
+      rotation_rpy_rad: [0.0, 0.0, 4.71238898038469]
 
   - id: ur3e_disc_mount
     kind: mounting_fixture
@@ -97,16 +117,178 @@ entities:
     appearance: anodized_aluminum
     dimensions:
       diameter: 0.2
-      thickness: 0.02 # Assumed from the user's "rear end 20 mm" description.
+      thickness: 0.02 # Current approved simplified fixture model; user confirmed its mounting configuration.
     preview_pose_on_table:
       translation_m: [-0.625, -0.35, 0.0]
-      rotation_rpy_rad: [0.0, 0.0, 3.141592653589793]
+      rotation_rpy_rad: [0.0, 0.0, 4.71238898038469]
+
+  - id: ur3e_gemini336_base_mount
+    kind: end_effector_mount
+    asset: ../../objects/fixtures/ur3e_gemini336_base_mount/ur3e_gemini336_base_mount.xml
+    attached_to: ur3e.flange
+    mounting_face: local_y_min
+    fixture_datum: bolt_pattern_center_stl_xyz_mm_[31.5,0,31.5]
+    parent_datum: ur3e_flange_interface_origin
+    datum_relation: coincident_origins__same_y__opposite_z
+    mount_pose_on_parent:
+      translation_m: [0.0, 0.0315, -0.0315]
+      rotation_rpy_rad: [0.0, 0.0, -1.5707963267948966]
+    units_assumption: STL dimensions interpreted as millimeters
+    alignment_status: requested_interface_frame_relation_configured; user_visual_fit_confirmed
+
+  - id: gemini336_camera
+    kind: sensor
+    asset: ../../sensors/orbbec/gemini336/gemini336.urdf
+    attached_to: ur3e_gemini336_base_mount.gemini336_base_fixture
+    pose_reference_frame: ur3e_gemini336_base_mount.gemini336_base_fixture
+    parent_datum: fixture_small_hole_pair_center_on_mount_face_xyz_mm_[31.5,48.5,31.5]
+    child_datum: camera_rear_hole_pair_center_camera_link_xyz_m_[-0.02577,-0.025,0]
+    hole_alignment: rear_camera_pair_to_fixture_small_pair
+    contact: camera_rear_face_against_fixture_mount_face
+    nominal_surface_clearance_m: 0.0
+    mount_pose_on_parent:
+      translation_m: [0.0565, 0.0485, 0.05727]
+      rotation_rpy_rad: [-1.5707963267948966, -1.5707963267948966, 0.0]
+    units_assumption: fixture STL coordinates interpreted as millimeters; camera URDF is meters
+    alignment_status: hole_centers_aligned_from_mesh_geometry; user_visual_confirmation_confirmed
+
+  - id: ur3e_gemini336_sim_camera
+    kind: render_camera
+    attached_to: ur3e.tool0
+    calibration_parent_frame: TCP
+    parent_frame: tool0
+    child_frame: C
+    camera_model_reference_frame: camera_color_optical_frame
+    frame_convention: T_tool0_C maps C coordinates into tool0 coordinates
+    calibration_source: calibration/ur3e_overview_handeye.yaml
+    calibration_source_sha256: ad25cbecb30a5330c974a8d35dd1b9a566cc0fb1681a9fa649aad0e5856a8189
+    intrinsic_source: calibration/ur3e_overview_intrinsics.yaml
+    intrinsic_source_sha256: b4921fa2121f03a9ab1712b59c20dcd5d83d825be7026726635bd06de1e208e7
+    camera_serial: CP9JA530001H
+    mount_pose_on_parent:
+      translation_m:
+        [-0.008834121370772718, 0.02798354026969994, 0.04896414009221384]
+      rotation_matrix:
+        - [0.999976332597524, 0.006744195961906119, 0.0013601711778585546]
+        - [-0.0013655037363176636, 0.000786146927277187, 0.9999987586855068]
+        - [0.006743118295845896, -0.9999769486312347, 0.0007953375460068024]
+    resolution_px: [640, 480]
+    intrinsics_px:
+      fx: 459.9357604980469
+      fy: 459.9845886230469
+      cx: 320.45330810546875
+      cy: 240.88766479492188
+    distortion:
+      model: BROWN_CONRADY
+      coefficient_order: [k1, k2, p1, p2, k3]
+      coefficients:
+        [
+          0.007296199444681406,
+          -0.04561939835548401,
+          0.0001833279529819265,
+          0.00021600499167107046,
+          0.03111356496810913,
+        ]
+    native_projection:
+      model: centered_pinhole_vertical_fov
+      fovy_deg: 55.10719764991695
+      distortion_applied: false
+
+  - id: ur10e_gemini336_sim_camera
+    kind: render_camera
+    attached_to: ur10e.flange
+    calibration_parent_frame: TCP
+    parent_frame: flange
+    child_frame: C
+    tcp_to_sim_parent_mapping: zero_robot_tcp_offset_maps_to_flange
+    camera_model_reference_frame: camera_color_optical_frame
+    frame_convention: T_flange_C maps C coordinates into flange coordinates
+    calibration_source: calibration/ur10e_wrist_handeye.yaml
+    calibration_source_sha256: 61fdf7a52d1fc34b34beb4e9568b4e2df0b2efb3a15f9a17ab0e44b0bc024e3a
+    intrinsic_source: calibration/ur10e_wrist_intrinsics.yaml
+    intrinsic_source_sha256: 1eeef5b9cef654c30c58304c5db912cfa62c1d563c57820c9dfa163ee4e40db6
+    camera_serial: CP9JA5300068
+    profile:
+      resolution_px: [640, 480]
+      fps: 30
+      format: MJPG
+    mount_pose_on_parent:
+      translation_m:
+        [-0.000672662001207136, -0.06839741288744157, 0.002422473505066167]
+      rotation_matrix:
+        - [0.9999820373348167, -0.005398882781871998, -0.002603281086759258]
+        - [0.00597494377752027, 0.9322875106755416, 0.3616687676386467]
+        - [0.00047439916161835403, -0.3616778255617969, 0.9323030223282159]
+    resolution_px: [640, 480]
+    intrinsics_px:
+      fx: 462.9415283203125
+      fy: 462.9905090332031
+      cx: 319.6942443847656
+      cy: 241.3951873779297
+    distortion:
+      model: BROWN_CONRADY
+      coefficient_order: [k1, k2, p1, p2, k3]
+      coefficients:
+        [
+          0.00833605881780386,
+          -0.05550822615623474,
+          0.0002943724684882909,
+          -0.0004956814809702337,
+          0.03734714165329933,
+        ]
+    native_projection:
+      model: centered_pinhole_vertical_fov
+      fovy_deg: 54.801661159456295
+      distortion_applied: false
+
+  - id: gemini336_camera_ur10e
+    kind: sensor
+    asset: ../../sensors/orbbec/gemini336/gemini336.urdf
+    attached_to: gemini336_wrist_fixture.gemini336_wrist_fixture
+    pose_reference_frame: gemini336_wrist_fixture.gemini336_wrist_fixture
+    parent_datum: slanted_fixture_opposite_face_hole_pair_center_fixture_root_mm_[11,78.717,31.614]
+    child_datum: camera_rear_hole_pair_center_camera_link_xyz_m_[-0.02577,-0.025,0]
+    hole_alignment: rear_camera_pair_to_fixture_45mm_hole_pair
+    contact: camera_rear_face_against_slanted_fixture_mount_face
+    nominal_surface_clearance_m: 0.0
+    mount_pose_on_parent:
+      translation_m: [-0.014, 0.069903, 0.007398]
+      rotation_rpy_rad: [3.141592653589793, 1.22173, -1.5707963267948966]
+    units_assumption: fixture STL interpreted as millimeters; camera URDF is meters
+    optical_axis_relation: acute_to_ur10e_flange_positive_z_dot_0.9397
+    alignment_status: user_confirmed_hole_alignment_pose_and_surface_fit
 
   - id: robotiq_2f85
     kind: end_effector
     asset: ../../robots/grippers/robotiq_2f85/2f85.xml
-    connection: direct_to_flange
-    adapter_plate: none
-    parent_frame: ur10e.attachment_site
+    attached_to: gemini336_wrist_fixture.gemini336_wrist_fixture
+    mounting_face: fixture_stl_z0_outer_face
+    child_mounting_face: base_mount_mesh_z_minus_7mm_four_bolt_face
+    parent_frame: gemini336_wrist_fixture.gemini336_wrist_fixture
     child_frame: robotiq_2f85.model_root
-    relative_transform: identity # Use the Menagerie attachment_site convention; validate the assembled model.
+    parent_datum: fixture_ur_hole_pattern_center_stl_xyz_mm_[30,30,0]
+    child_datum: robotiq_base_mount_50mm_bolt_circle_center
+    hole_alignment: robotiq_50mm_bolt_circle_to_fixture_35.36mm_square_pattern
+    contact: base_mount_four_bolt_face_against_fixture_stl_z0_outer_face
+    mount_pose_on_parent:
+      translation_m: [0.0, 0.0, 0.0]
+      rotation_rpy_rad: [3.141592653589793, 0.0, 0.0]
+    model_root_pose_relative_to_ur10e_flange:
+      translation_m: [0.0, 0.0, 0.007]
+      rotation_rpy_rad: [0.0, 0.0, 0.0]
+    alignment_status: user_confirmed_outer_face_mount_hole_alignment_and_clearance
+
+  - id: gemini336_wrist_fixture
+    kind: end_effector_mount
+    asset: ../../objects/fixtures/gemini336_wrist_fixture/gemini336_wrist_fixture.xml
+    attached_to: ur10e.flange
+    parent_frame: ur10e.flange
+    child_frame: gemini336_wrist_fixture
+    datum: four_ur_hole_pattern_center_stl_xyz_mm_[30,30,0]
+    datum_relation: flange_surface_contacts_fixture_stl_z7_plane
+    units_assumption: fixture STL interpreted as millimeters
+    appearance: white_photopolymer_resin
+    mount_pose_on_parent:
+      translation_m: [0.0, 0.0, 0.007]
+      rotation_rpy_rad: [3.141592653589793, 0.0, 0.0]
+    alignment_status: user_confirmed_contact_and_clearance

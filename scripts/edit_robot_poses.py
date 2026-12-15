@@ -16,7 +16,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENE_PATH = ROOT / "assets/scenes/ur_workcell/scene.yaml"
-POSES_PATH = ROOT / "assets/scenes/ur_workcell/robot_poses.yaml"
+SCENE_CONFIG = yaml.safe_load(SCENE_PATH.read_text(encoding="utf-8"))
+SCENE_LAYOUT = SCENE_CONFIG.get("layout", {})
+POSES_PATH = (SCENE_PATH.parent / SCENE_LAYOUT["preview_pose_config"]).resolve()
 PREVIEW_SCRIPT = ROOT / "scripts/view_ur_workcell_preview.py"
 HOST = "127.0.0.1"
 PORT = 8765
@@ -327,7 +329,7 @@ def launch_motrix_preview() -> str:
     log_path = log_dir / "pose-editor-preview.log"
     with log_path.open("w") as log_file:
         subprocess.Popen(
-            [sys.executable, str(PREVIEW_SCRIPT)],
+            [sys.executable, str(PREVIEW_SCRIPT), "--preview-poses"],
             cwd=ROOT,
             stdout=log_file,
             stderr=subprocess.STDOUT,

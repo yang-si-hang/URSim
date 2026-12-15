@@ -1,5 +1,7 @@
 schema: ursim.preview_robot_poses.v1
 preview_only: true
+# yaw_deg is the assembled model-root yaw consumed by the preview builder.
+# UR3e's UR controller base is rotated pi about Z from its URDF root (base_link).
 units:
   length: m
   angle: deg
@@ -7,8 +9,8 @@ poses:
   ur10e:
     x_m: 0.4875
     y_m: -0.2875
-    yaw_deg: 0.0
+    yaw_deg: -90.0
   ur3e:
     x_m: -0.625
     y_m: -0.35
-    yaw_deg: 180.0
+    yaw_deg: 270.0

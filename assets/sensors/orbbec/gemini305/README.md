@@ -16,4 +16,4 @@
 - 上游描述：[`gemini_305.urdf.xacro`](https://github.com/orbbec/OrbbecSDK_ROS1/blob/3be4b7f0c2eed8c2537d8980442e47f70e2a9931/urdf/gemini_305.urdf.xacro)。
 - 转换工具：Xacro 2.1.1。运行 `xacro source/urdf/gemini_305.urdf.xacro -o gemini305.urdf`，再将 `package://orbbec_camera/meshes/gemini305/` 替换为 `meshes/`。未编辑或重建 STL。
 - MotrixSim 验证：0.10.0 下 `motrixsim.load_model("assets/sensors/orbbec/gemini305/gemini305.urdf")`、`SceneData` 创建及 `forward_kinematic` 均成功。
-- 验证记录：[`outputs/gemini305-import/2026-11-16/`](../../../../outputs/gemini305-import/2026-11-16/)。
+- 验证记录：[`results/gemini305-import/2026-11-16/`](../../../../results/gemini305-import/2026-11-16/)。

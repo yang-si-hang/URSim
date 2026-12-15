@@ -6,6 +6,8 @@
   <worldbody>
     <!-- Local origin is the center of the mounting disc's bottom face. -->
     <body name="ur10e_disc_mount">
+      <inertial pos="0 0 0.01" mass="4.34294"
+        diaginertia="2.7917e-2 2.7917e-2 5.5590e-2"/>
       <geom name="ur10e_disc_mount_visual" type="cylinder" pos="0 0 0.01"
         size="0.16 0.01" material="anodized_aluminum"
         contype="0" conaffinity="0" group="2"/>

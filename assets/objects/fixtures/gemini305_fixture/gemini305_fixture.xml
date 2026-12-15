@@ -1,0 +1,15 @@
+<mujoco model="gemini305_fixture">
+  <compiler angle="radian" meshdir="."/>
+  <asset>
+    <mesh name="gemini305_fixture" file="motrixsim/gemini_305_fixture-v2.STL" scale="0.001 0.001 0.001"/>
+    <material name="fixture_neutral" rgba="0.58 0.61 0.65 1"/>
+  </asset>
+  <worldbody>
+    <body name="gemini305_fixture">
+      <geom name="gemini305_fixture_visual" type="mesh" mesh="gemini305_fixture"
+        material="fixture_neutral" contype="0" conaffinity="0" group="2"/>
+      <geom name="gemini305_fixture_collision" type="mesh" mesh="gemini305_fixture"
+        contype="1" conaffinity="1" group="3" friction="0.8 0.1 0.1"/>
+    </body>
+  </worldbody>
+</mujoco>

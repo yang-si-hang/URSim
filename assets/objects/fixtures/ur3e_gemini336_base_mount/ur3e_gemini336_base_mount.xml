@@ -1,0 +1,17 @@
+<mujoco model="ur3e_gemini336_base_mount">
+  <compiler angle="radian" meshdir="."/>
+  <asset>
+    <mesh name="gemini336_base_fixture" file="motrixsim/gemini_336_base_fixture-v1.STL" scale="0.001 0.001 0.001"/>
+    <material name="white_resin" rgba="0.96 0.96 0.93 1"/>
+  </asset>
+  <worldbody>
+    <body name="gemini336_base_fixture">
+      <inertial pos="0.0315000005 0.0131274762 0.0317584491" mass="0.02"
+        fullinertia="7.31001838e-6 7.72118102e-6 8.96865557e-6 2.45180659e-14 -6.11752376e-15 -1.49457584e-7"/>
+      <geom name="gemini336_base_fixture_visual" type="mesh" mesh="gemini336_base_fixture"
+        material="white_resin" contype="0" conaffinity="0" group="2"/>
+      <geom name="gemini336_base_fixture_collision" type="mesh" mesh="gemini336_base_fixture"
+        contype="1" conaffinity="1" group="3" friction="0.8 0.1 0.1"/>
+    </body>
+  </worldbody>
+</mujoco>

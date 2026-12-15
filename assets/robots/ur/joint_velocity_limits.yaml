@@ -1,0 +1,12 @@
+# Controller-side position-target slew limits for the UR3e.
+# Source: assets/robots/ur/ur3e/source/config/ur3e/joint_limits.yaml (max_velocity).
+# These bound target changes per simulation step; they are not MotrixSim physical qvel constraints.
+units: rad/s
+robots:
+  ur3e:
+    shoulder_pan_joint: 3.141592653589793
+    shoulder_lift_joint: 3.141592653589793
+    elbow_joint: 3.141592653589793
+    wrist_1_joint: 6.283185307179586
+    wrist_2_joint: 6.283185307179586
+    wrist_3_joint: 6.283185307179586

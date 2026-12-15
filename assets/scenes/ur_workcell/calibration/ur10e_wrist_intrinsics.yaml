@@ -1,0 +1,26 @@
+camera_serial: CP9JA5300068
+profile:
+  resolution_px:
+  - 640
+  - 480
+  fps: 30
+  format: MJPG
+intrinsics_px:
+  fx: 462.9415283203125
+  fy: 462.9905090332031
+  cx: 319.6942443847656
+  cy: 241.3951873779297
+distortion:
+  model: BROWN_CONRADY
+  coefficient_order:
+  - k1
+  - k2
+  - p1
+  - p2
+  - k3
+  coefficients:
+  - 0.00833605881780386
+  - -0.05550822615623474
+  - 0.0002943724684882909
+  - -0.0004956814809702337
+  - 0.03734714165329933

@@ -1,0 +1,19 @@
+<mujoco model="gemini336_wrist_fixture">
+  <compiler angle="radian" meshdir="."/>
+  <asset>
+    <mesh name="gemini336_wrist_fixture" file="motrixsim/gemini_336_wrist_fixture-v1.STL" scale="0.001 0.001 0.001"/>
+    <material name="fixture_white_resin" rgba="0.96 0.96 0.93 1"/>
+  </asset>
+  <worldbody>
+    <body name="gemini336_wrist_fixture">
+      <inertial pos="0.0045872783 0.0374543014 0.0141145480" mass="0.05"
+        fullinertia="5.87126958e-5 2.98723082e-5 7.21428819e-5 -4.59851005e-6 -1.39840399e-6 -1.61784430e-5"/>
+      <geom name="gemini336_wrist_fixture_visual" type="mesh" mesh="gemini336_wrist_fixture"
+        pos="-0.03 -0.03 0"
+        material="fixture_white_resin" contype="0" conaffinity="0" group="2"/>
+      <geom name="gemini336_wrist_fixture_collision" type="mesh" mesh="gemini336_wrist_fixture"
+        pos="-0.03 -0.03 0"
+        contype="1" conaffinity="1" group="3" friction="0.8 0.1 0.1"/>
+    </body>
+  </worldbody>
+</mujoco>

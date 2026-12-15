@@ -14,5 +14,7 @@
 
 - 上游：[`UniversalRobots/Universal_Robots_ROS2_Description`](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description)，提交 `0eb1a861f7772fceb38510d90fa2f98ec668070c`。
 - 模型入口：`source/urdf/ur.urdf.xacro`，参数 `ur_type:=ur3e`。
-- 转换工具：Xacro 2.1.1；先将 `$(find ...)` 指向本地保留的官方包路径，再展开；生成的绝对资源路径改为相对路径。转换脚本及命令记录见 [`outputs/ur3e-import/2026-11-16/`](../../../../outputs/ur3e-import/2026-11-16/)。
+- 转换工具：Xacro 2.1.1；先将 `$(find ...)` 指向本地保留的官方包路径，再展开；生成的绝对资源路径改为相对路径。转换脚本及命令记录见 [`results/ur3e-import/2026-11-16/`](../../../../results/ur3e-import/2026-11-16/)。
 - MotrixSim 验证：0.10.0 下加载、创建 `SceneData` 和 `forward_kinematic` 均成功。
+
+UR3e URDF 本身不包含项目力矩 actuator。选择工作单元力矩模式时，场景构建器在内存 MSD 模型中为六个关节添加 motor actuator，范围来自 [`joint_effort_limits.yaml`](../joint_effort_limits.yaml)；派生 URDF 和上游资产保持不变。

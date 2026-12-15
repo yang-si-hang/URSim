@@ -6,15 +6,15 @@
   <default>
     <default class="ur10e">
       <material specular="0.5" shininess="0.25"/>
-      <joint axis="0 1 0" range="-6.28319 6.28319" armature="0.1"/>
+      <joint axis="0 1 0" range="-6.28319 6.28319" armature="0.1" damping="0" frictionloss="0"/>
       <position ctrlrange="-6.2831 6.2831"/>
       <general biastype="affine" ctrlrange="-6.2831 6.2831" gainprm="5000" biasprm="0 -5000 -500"/>
       <default class="size4">
-        <joint damping="10"/>
+        <joint damping="0" frictionloss="0"/>
         <general forcerange="-330 330"/>
       </default>
       <default class="size3">
-        <joint damping="5"/>
+        <joint damping="0" frictionloss="0"/>
         <general forcerange="-150 150"/>
         <default class="size3_limited">
           <joint range="-3.1415 3.1415"/>
@@ -22,7 +22,7 @@
         </default>
       </default>
       <default class="size2">
-        <joint damping="2"/>
+        <joint damping="0" frictionloss="0"/>
         <general forcerange="-56 56"/>
       </default>
       <default class="visual">
@@ -121,6 +121,10 @@
                   <geom material="linkgray" mesh="wrist3" class="visual"/>
                   <geom class="eef_collision" pos="0 0.097 0" quat="1 1 0 0" size="0.046 0.02"/>
                   <site name="attachment_site" pos="0 0.1 0" quat="-1 1 0 0"/>
+                  <!-- Empty ROS-style frames at the outward end of the flange collision cylinder. -->
+                  <body name="flange" pos="0 0.117 0" quat="0.7071067812 -0.7071067812 0 0">
+                    <body name="tool0" quat="0.5 0.5 0.5 0.5"/>
+                  </body>
                 </body>
               </body>
             </body>

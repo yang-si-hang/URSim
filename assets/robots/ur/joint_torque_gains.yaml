@@ -1,0 +1,36 @@
+# Project-level joint-space PD gains for UR torque control.
+# These are simulation controller candidates, not UR factory gains or real-robot calibration.
+kp_units: Nm/rad
+kd_units: Nm·s/rad
+robots:
+  ur10e:
+    # Critical-damping gains from M(q=0), including the 0.1 kg·m² armature inherited
+    # by all six joints from assets/robots/ur/ur10e/ur10e.xml.
+    joints:
+      shoulder_pan_joint: { kp: 3000.0, kd: 368.6213357965808 }
+      shoulder_lift_joint: { kp: 2859.3534019779318, kd: 351.33955685053434 }
+      elbow_joint: { kp: 506.4337007342643, kd: 62.22742241902345 }
+      wrist_1_joint: { kp: 37.502775407131246, kd: 4.6081077222186275 }
+      wrist_2_joint: { kp: 28.445310764434822, kd: 3.4951828170449413 }
+      wrist_3_joint: { kp: 26.5478220623318, kd: 3.2620312103688955 }
+  ur3e:
+    # q=0 inertia-diagonal, zeta=1 gains with Kp_max=500 Nm/rad. Tested for
+    # fast/payload cases using the authored UR3e link inertias; see design docs.
+    joints:
+      shoulder_pan_joint: { kp: 500.0, kd: 40.882394 }
+      shoulder_lift_joint: { kp: 449.509669, kd: 36.754063 }
+      elbow_joint: { kp: 87.631645, kd: 7.165183 }
+      wrist_1_joint: { kp: 5.418976, kd: 0.443081 }
+      wrist_2_joint: { kp: 1.274156, kd: 0.104181 }
+      wrist_3_joint: { kp: 0.082029, kd: 0.006707 }
+
+# Acceleration feedback gains for online computed-torque control.
+# Units differ from the joint-space torque PD comparison gains above.
+# These values represent 3 Hz natural frequency and critical damping; they are
+# project simulation settings, not factory gains or real-robot calibration.
+computed_torque:
+  kp_units: s^-2
+  kd_units: s^-1
+  robots:
+    ur10e: { kp: 355.3057584392169, kd: 37.69911184307752 }
+    ur3e: { kp: 355.3057584392169, kd: 37.69911184307752 }

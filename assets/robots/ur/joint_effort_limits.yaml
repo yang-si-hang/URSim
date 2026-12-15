@@ -1,0 +1,24 @@
+# Project-level torque command limits for UR e-Series simulation.
+# Values are max_effort from Universal Robots' ROS 2 description joint_limits.yaml.
+# The simulation command is clipped symmetrically to [-max_effort, +max_effort].
+# These are URDF/description effort limits, not application safety or continuous-duty limits.
+# Sources:
+# UR10e: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/rolling/config/ur10e/joint_limits.yaml
+# UR3e: https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/rolling/config/ur3e/joint_limits.yaml
+# Retrieved: 2026-11-19
+units: Nm
+robots:
+  ur10e:
+    shoulder_pan_joint: 330.0
+    shoulder_lift_joint: 330.0
+    elbow_joint: 150.0
+    wrist_1_joint: 54.0
+    wrist_2_joint: 54.0
+    wrist_3_joint: 54.0
+  ur3e:
+    shoulder_pan_joint: 54.0
+    shoulder_lift_joint: 54.0
+    elbow_joint: 28.0
+    wrist_1_joint: 9.0
+    wrist_2_joint: 9.0
+    wrist_3_joint: 9.0
