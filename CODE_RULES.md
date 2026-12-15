@@ -29,6 +29,6 @@ Run these commands before committing code:
 
 ```bash
 uv run --no-sync ruff format .
-uv run --no-sync ruff check . --fix
 npx prettier --write .
+check/check_quality.sh
 ```

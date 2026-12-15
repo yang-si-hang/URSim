@@ -23,7 +23,7 @@
 
 ## 后续处理
 
-Gemini 336 与 Gemini 305 源资产和派生 URDF 分别保存在型号目录中。转换命令、运行日志及 SHA-256 清单见 [`outputs/gemini336-import/2026-11-16/`](../../outputs/gemini336-import/2026-11-16/) 和 [`outputs/gemini305-import/2026-11-16/`](../../outputs/gemini305-import/2026-11-16/)。
+Gemini 336 与 Gemini 305 源资产和派生 URDF 分别保存在型号目录中。转换命令、运行日志及 SHA-256 清单见 [`results/gemini336-import/2026-11-16/`](../../results/gemini336-import/2026-11-16/) 和 [`results/gemini305-import/2026-11-16/`](../../results/gemini305-import/2026-11-16/)。
 
 ## 官方依据
 

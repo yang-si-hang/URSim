@@ -3,26 +3,76 @@
 - [README.md](README.md)：项目目标、目录概览和当前准备状态。
 - [AGENTS.md](AGENTS.md)：项目约束、工作流、产物路径和编码规范。
 - [CODE_RULES.md](CODE_RULES.md)：编码、设计与测试规范。
+- [check/check_quality.sh](check/check_quality.sh)：统一运行 Ruff、IK 坐标系、资产与架构检查、编译质量、RNEA 和四元数转换回归。
+- [check/ik_frame_audit.py](check/ik_frame_audit.py)：清点生产 IK 求解调用并检查 UR base 到 MotrixSim world 的转换边界。
+- [check/controller_architecture.py](check/controller_architecture.py)：静态检查正式 UR 控制入口是否遵守共享在线计算力矩控制器约定，并审计任务 TCP 绑定及开灯任务的规划调用。
+- [check/recording_architecture.py](check/recording_architecture.py)：检查 MCAP 写入是否集中在公共录制模块、正式配置是否必填并先于仿真校验。
+- [check/verify_socket_asset.py](check/verify_socket_asset.py)：校验冻结 socket 资产的文件内容与目录文件集。
+- [check/verify_camera_extrinsics.py](check/verify_camera_extrinsics.py)：校验 UR10e、UR3e 手眼结果与内参配置的 SHA-256、坐标帧和场景数值。
+- [check/verify_compiled_mass.py](check/verify_compiled_mass.py)：比较 UR 机器人高层连杆质量与编译惯量分组，并检查 Robotiq 指垫重力投影。
 - [wiki/AGENTS.md](wiki/AGENTS.md)：Wiki 目录结构、写作和维护规则。
+- [results/ur_light_switch/2026-12-03/README.md](results/ur_light_switch/2026-12-03/README.md)：Sol low 三组测试的十份录制与完整结果。
+- [results/README.md](results/README.md)：长期验证结果及原始证据入口。
+- [wiki/design/results-organization.md](wiki/design/results-organization.md)：定义长期结果、运行产物和可复用工具的归属。
+- [wiki/plan/results-organization.md](wiki/plan/results-organization.md)：跟踪长期结果迁移、代码入口整理和 RPent 引用核对。
 - [wiki/design/index.md](wiki/design/index.md)：设计文档入口。
-- [wiki/design/ur-simulation.md](wiki/design/ur-simulation.md)：设备范围、场景设计及资产使用约束。
-- [wiki/design/ur-control.md](wiki/design/ur-control.md)：UR10e 关节位置控制和 Robotiq 2F-85 命令语义。
+- [wiki/design/light-switch-vision-agent.md](wiki/design/light-switch-vision-agent.md)：视觉模型工具、Prompt 与仿真验收设计。
+- [wiki/plan/light-switch-vision-agent.md](wiki/plan/light-switch-vision-agent.md)：视觉闭环实施和验证计划。
+- [wiki/design/ur-simulation.md](wiki/design/ur-simulation.md)：设备范围、场景/资产约束、light switch 正面脚本轨迹及 MCAP 数据集录制设计。
+- [wiki/design/cartesian-trajectory.md](wiki/design/cartesian-trajectory.md)：URScript movel/RTDE 对齐的笛卡尔轨迹规划契约。
+- [wiki/plan/cartesian-trajectory.md](wiki/plan/cartesian-trajectory.md)：笛卡尔轨迹规划、逆动力学前馈实现和验证计划及当前结果。
+- [wiki/blog/index.md](wiki/blog/index.md)：项目实验与验证记录入口。
+- [UR10e IK 坐标系核查](wiki/blog/ur10e-ik-frame-audit.md)：生产求解点、坐标偏差和复现命令。
+- [UR10e 正式 base 迁移验证](wiki/blog/ur10e-ik-formal-base.md)：三条生产 IK 路径、严格检查和工作单元验收。
+- [UR10e 法兰虚拟接触力验证](wiki/blog/ur10e-contact-wrench-validation.md)：MotrixSim 仿真、边界接触和 Tel-ur 坐标接口验收。
+- [wiki/design/ur-control.md](wiki/design/ur-control.md)：UR 位置/力矩控制约定、命令限幅和 Robotiq 2F-85 命令语义。
 - [wiki/design/project-command.md](wiki/design/project-command.md)：项目环境、检查、控制、场景预览及资产处理命令说明。
+- [力矩控制历史试验](wiki/research/dynamic-torque-controller.md#历史力矩控制试验)：增益筛选、工作单元验证及 UR3e 在线计算力矩对照。
+- [双 RNEA 候选评估记录](results/rnea-evaluation/2026-11-30/results.md)：编译惯量探针结果、逐项力矩差异与候选计时。
+- [UR10e RNEA 轨迹 JSON](results/rnea-evaluation/2026-11-30/ur10e-rnea-trajectory.json)：500 Hz 离线轨迹及 RNEA 力矩元数据。
+- [UR10e RNEA 力矩 CSV](results/rnea-evaluation/2026-11-30/ur10e-rnea-trajectory.csv)：逐采样关节运动、前馈力矩和 effort 比例。
 - [wiki/plan/index.md](wiki/plan/index.md)：实施计划入口。
-- [wiki/plan/import-robot-camera-assets.md](wiki/plan/import-robot-camera-assets.md)：UR、夹爪和相机资产导入计划及进度。
-- [wiki/plan/ur-workcell-scene.md](wiki/plan/ur-workcell-scene.md)：光学平台、末端夹爪安装和 UR 工作单元场景构建计划。
+- [wiki/plan/robotiq-position-dynamics.md](wiki/plan/robotiq-position-dynamics.md)：跟踪 Robotiq 2F-85 位置 actuator 接入、空载阶跃响应和工作单元动态验证。
+- [outputs/ur-model-audit/2026-11-24/ur-dynamics-model-audit.md](outputs/ur-model-audit/2026-11-24/ur-dynamics-model-audit.md)：静态预览位置模型与 torque workcell 的自由度、质量、执行器、碰撞几何及重力补偿 PD 动态检查。
+- [outputs/ur-model-audit/2026-11-24/actuators.csv](outputs/ur-model-audit/2026-11-24/actuators.csv)：静态预览位置模型和 torque workcell 的编译执行器类型、目标及范围。
+- [outputs/ur-model-audit/2026-11-24/joints.csv](outputs/ur-model-audit/2026-11-24/joints.csv)：12 个 UR 关节的自由度、行程、armature、摩擦和链接质量。
+- [outputs/ur-model-audit/2026-11-24/compiled-links.csv](outputs/ur-model-audit/2026-11-24/compiled-links.csv)：编译链接质量、质心、父子关系、关节与几何计数。
+- [outputs/ur-model-audit/2026-11-24/runtime-position-controller-motion.csv](outputs/ur-model-audit/2026-11-24/runtime-position-controller-motion.csv)：比较 UR10e 重力补偿 PD 的初始姿态保持与 shoulder_lift `+0.01 rad` 小目标响应。
+- [outputs/ur-model-audit/2026-11-24/position-mode-motion.csv](outputs/ur-model-audit/2026-11-24/position-mode-motion.csv)：历史资产位置 actuator 探针，记录统一控制器接入前的位置目标响应。
+- [outputs/ur-model-audit/2026-11-24/source-inertials.csv](outputs/ur-model-audit/2026-11-24/source-inertials.csv)：UR10e、UR3e、Robotiq 源资产中动态链接惯量数据覆盖情况。
+- [outputs/ur-model-audit/2026-11-24/ur-dynamics-model-audit.txt](outputs/ur-model-audit/2026-11-24/ur-dynamics-model-audit.txt)：模型构建和重力补偿 PD 动态检查的 MotrixSim 诊断输出。
+- [results/asset-source-audit/2026-11-18/README.md](results/asset-source-audit/2026-11-18/README.md)：UR10e 与 Robotiq 2F-85 和 MuJoCo Menagerie 源目录的文件一致性核对。
+- [outputs/turn_light_switch/2026-11-27/5b8335cb1fa6451c8e0055d09dd9f896.mcap](outputs/turn_light_switch/2026-11-27/5b8335cb1fa6451c8e0055d09dd9f896.mcap)：统一公共录制 API 生成的 UR10e 笛卡尔轨迹双相机正式 episode。
+- [outputs/ur_light_switch/2026-11-27/recording-api-verification/precontact-to-contact.mcap](outputs/ur_light_switch/2026-11-27/recording-api-verification/precontact-to-contact.mcap)：统一公共录制 API 写入的接触诊断 episode，含碰撞事件与逐步控制遥测。
+- [outputs/ur_light_switch/2026-11-27/recording-api-verification/run.log](outputs/ur_light_switch/2026-11-27/recording-api-verification/run.log)：预接触到接触段诊断录制的仿真运行日志。
+- [outputs/ur_light_switch/2026-11-27/recording-api-verification/precontact-to-contact-summary.json](outputs/ur_light_switch/2026-11-27/recording-api-verification/precontact-to-contact-summary.json)：诊断段的碰撞事件、状态样本、相机帧和 MCAP 步数摘要。
+- [outputs/ur_light_switch/2026-11-27/recording-api-verification/mcap-check.json](outputs/ur_light_switch/2026-11-27/recording-api-verification/mcap-check.json)：诊断 episode 的 channel 与 metadata 核对结果。
 - [wiki/research/index.md](wiki/research/index.md)：探索性调研文档入口。
 - [wiki/research/gemini-camera-assets.md](wiki/research/gemini-camera-assets.md)：Gemini 305/336 官方模型、网格、许可证及 MotrixSim 加载边界调研。
 - [wiki/research/optical-platform-assets.md](wiki/research/optical-platform-assets.md)：光学平台 CAD 候选、适用性和分发许可核实状态。
 - [assets/robots/ur/README.md](assets/robots/ur/README.md)：UR 机器人模型索引。
+- [assets/robots/ur/joint_velocity_limits.yaml](assets/robots/ur/joint_velocity_limits.yaml)：UR3e 官方关节速度上限对应的控制器位置目标变化率配置。
+- [assets/robots/ur/joint_effort_limits.yaml](assets/robots/ur/joint_effort_limits.yaml)：UR10e、UR3e 力矩命令限幅，依据官方 ROS 2 robot description joint effort 配置。
+- [assets/robots/ur/joint_torque_gains.yaml](assets/robots/ur/joint_torque_gains.yaml)：UR10e/UR3e 力矩 PD 对照增益和在线计算力矩反馈增益配置。
 - [assets/robots/grippers/README.md](assets/robots/grippers/README.md)：末端夹爪模型索引。
 - [assets/robots/grippers/robotiq_2f85/README.md](assets/robots/grippers/robotiq_2f85/README.md)：Robotiq 2F-85 模型说明。
+- [assets/robots/grippers/robotiq_2f85/CHANGELOG.md](assets/robots/grippers/robotiq_2f85/CHANGELOG.md)：Robotiq 2F-85 资产适配记录。
 - [assets/robots/ur/ur10e/README.md](assets/robots/ur/ur10e/README.md)：UR10e 资产说明。
+- [assets/robots/ur/ur10e/CHANGELOG.md](assets/robots/ur/ur10e/CHANGELOG.md)：UR10e 资产适配记录。
 - [assets/robots/ur/ur3e/README.md](assets/robots/ur/ur3e/README.md)：UR3e 官方源资产与 MotrixSim 派生 URDF 说明。
 - [assets/objects/README.md](assets/objects/README.md)：可复用场景物体资产说明。
 - [assets/objects/fixtures/README.md](assets/objects/fixtures/README.md)：UR10e 和 UR3e 圆盘安装夹具资产索引。
 - [assets/objects/fixtures/ur10e_disc_mount/README.md](assets/objects/fixtures/ur10e_disc_mount/README.md)：直径 320 mm、厚 20 mm 的 UR10e 夹具模型说明。
-- [assets/objects/fixtures/ur3e_disc_mount/README.md](assets/objects/fixtures/ur3e_disc_mount/README.md)：直径 200 mm、暂按厚 20 mm 建模的 UR3e 夹具模型说明。
+- [assets/objects/fixtures/ur3e_disc_mount/README.md](assets/objects/fixtures/ur3e_disc_mount/README.md)：直径 200 mm、厚 20 mm 且用户已确认安装方式的 UR3e 简化圆盘夹具说明。
+- [assets/objects/fixtures/ur3e_gemini336_base_mount/README.md](assets/objects/fixtures/ur3e_gemini336_base_mount/README.md)：UR3e 末端 Gemini 336 base fixture 的资产、坐标和装配说明。
+- [assets/objects/fixtures/gemini336_wrist_fixture/README.md](assets/objects/fixtures/gemini336_wrist_fixture/README.md)：Gemini 336 wrist fixture 用户资产说明。
+- [assets/objects/fixtures/gemini305_fixture/README.md](assets/objects/fixtures/gemini305_fixture/README.md)：Gemini 305 fixture 用户资产说明。
+- [assets/objects/socket/README.md](assets/objects/socket/README.md)：socket 任务物体的来源、派生网格调整和运行时组成说明。
+- [assets/objects/socket/SHA256SUMS](assets/objects/socket/SHA256SUMS)：已修正版 socket 资产完整文件集的冻结 SHA-256 基线。
+- [tests/test_socket_asset_integrity.py](tests/test_socket_asset_integrity.py)：覆盖 socket 文件内容和文件集漂移的完整性测试。
+- [tests/test_record_dataset.py](tests/test_record_dataset.py)：覆盖录制配置解析、有效配置快照及共享 MCAP session 文件收尾。
+- [tests/test_controller_architecture.py](tests/test_controller_architecture.py)：覆盖正式控制入口和录制公共 API 的架构约束及绕过检测。
+- [scripts/prepare_fixture_meshes.py](scripts/prepare_fixture_meshes.py)：生成 MotrixSim 可加载的夹具 STL 兼容副本，保留原始网格数据。
 - [assets/objects/optical_table/README.md](assets/objects/optical_table/README.md)：实验室光学平台尺寸、孔阵列、金属顶面和哑光涂层外观说明。
 - [assets/common/README.md](assets/common/README.md)：共享材质、纹理等资源的目录约定。
 - [scripts/generate_optical_table_mesh.py](scripts/generate_optical_table_mesh.py)：可复现地生成顶面与涂层分离的 58 × 38 个 M6 通孔平台网格。
@@ -30,16 +80,93 @@
 - [assets/sensors/orbbec/README.md](assets/sensors/orbbec/README.md)：Orbbec 相机共享资产索引。
 - [assets/sensors/orbbec/gemini336/README.md](assets/sensors/orbbec/gemini336/README.md)：Gemini 336 原始资产与派生 URDF 说明。
 - [assets/sensors/orbbec/gemini305/README.md](assets/sensors/orbbec/gemini305/README.md)：Gemini 305 原始资产与派生 URDF 说明。
-- [outputs/gemini336-import/2026-11-16/README.md](outputs/gemini336-import/2026-11-16/README.md)：Gemini 336 转换和 MotrixSim 0.10.0 验证记录。
-- [outputs/gemini305-import/2026-11-16/README.md](outputs/gemini305-import/2026-11-16/README.md)：Gemini 305 转换和 MotrixSim 0.10.0 验证记录。
-- [outputs/ur3e-import/2026-11-16/README.md](outputs/ur3e-import/2026-11-16/README.md)：UR3e 转换和 MotrixSim 0.10.0 验证记录。
-- [outputs/ur-position-control/2026-11-17/README.md](outputs/ur-position-control/2026-11-17/README.md)：UR10e 和 Robotiq 2F-85 位置控制集成验证记录。
+- [results/gemini336-import/2026-11-16/README.md](results/gemini336-import/2026-11-16/README.md)：Gemini 336 转换和 MotrixSim 0.10.0 验证记录。
+- [results/gemini336-physical-properties/2026-11-18/README.md](results/gemini336-physical-properties/2026-11-18/README.md)：Gemini 336 官方 CAD 核查及外壳均匀质量近似属性计算记录。
+- [results/gemini336-physical-properties/2026-11-18/fixture-inertias.md](results/gemini336-physical-properties/2026-11-18/fixture-inertias.md)：UR10e/UR3e 末端 fixture 基于闭合 STL 网格积分的质量属性计算记录。
+- [results/ur10e-gemini336-camera/2026-11-20/README.md](results/ur10e-gemini336-camera/2026-11-20/README.md)：UR10e Gemini 336 标定相机捕获图像及坐标帧差异检查记录。
+- [results/ur3e-fk-reproduction/2026-11-20/README.md](results/ur3e-fk-reproduction/2026-11-20/README.md)：将真机 UR3e 关节快照复现到 MotrixSim 工作单元并比较 base 到 TCP 正运动学的记录。
+- [results/ur3e-fk-reproduction/2026-11-20/comparison.json](results/ur3e-fk-reproduction/2026-11-20/comparison.json)：真机与仿真 UR3e 齐次变换及误差的机器可读结果。
+- [results/ur10e-fk-reproduction/2026-11-20/README.md](results/ur10e-fk-reproduction/2026-11-20/README.md)：将真机 UR10e 关节快照复现到 MotrixSim 工作单元并比较 base 到 TCP 正运动学的记录。
+- [results/ur10e-fk-reproduction/2026-11-20/comparison.json](results/ur10e-fk-reproduction/2026-11-20/comparison.json)：真机与仿真 UR10e 齐次变换及根坐标帧诊断结果。
+- [results/ur-fk-pose-visualization/2026-11-20/README.md](results/ur-fk-pose-visualization/2026-11-20/README.md)：UR10e/UR3e 真机关节快照同时加载至 MotrixSim 查看器的人工检查记录。
+- [results/ur-fk-pose-visualization/2026-11-20/joint-pose.json](results/ur-fk-pose-visualization/2026-11-20/joint-pose.json)：可视化检查使用的两台机器人的六轴关节角及快照时间。
+- [results/ur-fk-pose-visualization/2026-11-20/joint-pose-rotated.json](results/ur-fk-pose-visualization/2026-11-20/joint-pose-rotated.json)：按调整后的 UR10e/UR3e 预览 yaw 加载的关节姿态和朝向。
+- [results/gemini305-import/2026-11-16/README.md](results/gemini305-import/2026-11-16/README.md)：Gemini 305 转换和 MotrixSim 0.10.0 验证记录。
+- [results/ur3e-import/2026-11-16/README.md](results/ur3e-import/2026-11-16/README.md)：UR3e 转换和 MotrixSim 0.10.0 验证记录。
+- [outputs/robotiq-position-dynamics/2026-11-24/robotiq-position-step-response.md](outputs/robotiq-position-dynamics/2026-11-24/robotiq-position-step-response.md)：Robotiq 2F-85 独立空载 0→255→0 阶跃的位置误差、速度、超调、行程和到位时间记录。
+- [outputs/robotiq-position-dynamics/2026-11-24/robotiq-position-step-response.csv](outputs/robotiq-position-dynamics/2026-11-24/robotiq-position-step-response.csv)：上述夹爪空载阶跃的逐仿真步动态数据。
+- [基础采集与 MCAP 验收](wiki/design/ur-simulation.md#完成标准)：记录 10 秒姿态保持、双相机采样和 RosView 解码结论。
 - [assets/scenes/ur_workcell/README.md](assets/scenes/ur_workcell/README.md)：UR 工作单元场景入口。
-- [assets/scenes/ur_workcell/scene.yaml](assets/scenes/ur_workcell/scene.yaml)：UR 工作单元场景参数清单；未知实验室参数保留待确认状态。
+- [assets/scenes/ur_workcell/scene.yaml](assets/scenes/ur_workcell/scene.yaml)：UR 工作单元参数清单，记录已确认的 base XY/yaw、由安装堆叠推导的 base Z 和当前预览根姿态。
 - [assets/scenes/ur_workcell/robot_poses.yaml](assets/scenes/ur_workcell/robot_poses.yaml)：通过顶视图编辑器维护的用户可视化机器人预览位姿。
 - [scripts/README.md](scripts/README.md)：项目脚本索引。
+- [scripts/validate_ur10e_critical_damping_load_fast.py](scripts/validate_ur10e_critical_damping_load_fast.py)：在仅含 UR10e 的隔离环境测试临界阻尼参数下的合成负载和快速轨迹响应。
+- [scripts/validate_ur_torque_remaining.py](scripts/validate_ur_torque_remaining.py)：验证 UR3e 步长/长时稳定性、零反馈行为、UR10e 正向关节映射和工作单元接触响应。
+- [scripts/validate_ur3e_extended_motion_contact.py](scripts/validate_ur3e_extended_motion_contact.py)：验证 UR3e 多姿态、大范围轨迹、合成接触和工作单元重复接触响应。
+- [scripts/validate_ur3e_long_hold_payload_range.py](scripts/validate_ur3e_long_hold_payload_range.py)：验证 UR3e ±1.5 rad 轨迹、慢速参考对照和多姿态合成负载长时保持。
+- [scripts/validate_ur_torque_long_workcell.py](scripts/validate_ur_torque_long_workcell.py)：将当前完整工作单元 500 Hz 小目标往返轨迹延长至 60 s 并记录运行状态与性能。
+- [scripts/validate_ur_final_gains_cycle.py](scripts/validate_ur_final_gains_cycle.py)：验证 UR10e/UR3e 当前 YAML 默认 PD 增益在 2 ms 周期下的持续动态响应和回零稳定性。
+- [scripts/audit_ur_dynamics_model.py](scripts/audit_ur_dynamics_model.py)：审计 UR 工作单元已编译动力学模型及其明示的建模边界。
+- [scripts/validate_robotiq_position_dynamics.py](scripts/validate_robotiq_position_dynamics.py)：运行 Robotiq 2F-85 空载位置阶跃测试并写出误差、速度与行程结果。
+- [scripts/visualize-assets.md](scripts/visualize-assets.md)：单体资产查看、场景预览、摆位调整和网格检查命令。
 - [tasks/README.md](tasks/README.md)：任务配置目录约定和当前状态。
+- [tasks/turn_light_switch/README.md](tasks/turn_light_switch/README.md)：light switch 任务场景清单与资产引用检查入口。
+- [tasks/turn_light_switch/scene.yaml](tasks/turn_light_switch/scene.yaml)：light switch 任务场景参数清单。
+- [tasks/turn_light_switch/recording.yaml](tasks/turn_light_switch/recording.yaml)：turn_light_switch 的 500 Hz 仿真、10 Hz MCAP 录制及 10 秒冒烟配置。
+- [tasks/turn_light_switch/validate_scene.py](tasks/turn_light_switch/validate_scene.py)：验证任务清单结构及共享开关资产引用。
+- [tasks/turn_light_switch/scene_manifest.py](tasks/turn_light_switch/scene_manifest.py)：解析并校验基础工作单元与任务实体增量，生成有效场景来源摘要。
+- [tasks/turn_light_switch/commands.md](tasks/turn_light_switch/commands.md)：查看 light switch 资产及检查任务清单的命令。
+- [tasks/turn_light_switch/view_scene.py](tasks/turn_light_switch/view_scene.py)：组装并打开含 UR 工作单元和 light switch 的任务场景预览，可显示夹爪接触参考点及 pad 碰撞盒角点。
+- [tasks/turn_light_switch/audit_collision_visual.py](tasks/turn_light_switch/audit_collision_visual.py)：分别核验 socket 开关与 Robotiq 2F-85 的视觉/碰撞包络及局部接触查询。
+- [tasks/turn_light_switch/record_precontact_to_contact.py](tasks/turn_light_switch/record_precontact_to_contact.py)：通过公共 MCAP API 录制接触诊断段、机器人碰撞查询和逐步控制遥测。
+- [tasks/turn_light_switch/record_press_diagnostic.py](tasks/turn_light_switch/record_press_diagnostic.py)：通过公共 MCAP API 录制一次开关按压尝试及其接触、控制和图像诊断数据。
 - [tests/README.md](tests/README.md)：场景与资产检查目录约定和当前状态。
-- [scripts/view_ur_workcell_preview.py](scripts/view_ur_workcell_preview.py)：组装并显示含圆盘夹具的临时 UR 工作单元预览。
-- [scripts/control_ur10e.py](scripts/control_ur10e.py)：运行 UR10e 六关节目标角控制和 Robotiq 2F-85 0–255 开合命令。
+- [scripts/view_ur_workcell_preview.py](scripts/view_ur_workcell_preview.py)：按场景清单引用组装并显示临时 UR 工作单元预览。
+- [scripts/control_ur10e.py](scripts/control_ur10e.py)：运行 UR10e 位置控制、UR10e/UR3e 重力补偿力矩模式及 Robotiq 2F-85 开合命令。
+- [scripts/record_dataset.py](scripts/record_dataset.py)：正式数据集录制公共入口，负责配置校验、仿真采样、MCAP session 写入和配置快照 metadata。
+- [scripts/plan_cartesian_trajectory.py](scripts/plan_cartesian_trajectory.py)：将 UR10e 基坐标系直线笛卡尔移动用 DLS IK 转为关节关键帧。
+- [scripts/inverse_dynamics.py](scripts/inverse_dynamics.py)：用编译空间惯量和 RNEA 计算 UR10e、UR3e 逆动力学，提供质量矩阵诊断。
+- [scripts/compute_inverse_dynamics_trajectory.py](scripts/compute_inverse_dynamics_trajectory.py)：离线为 500 Hz 关节轨迹添加逆动力学前馈并保存 CSV/JSON。
+- [results/cartesian-trajectory/2026-11-24/ur10e-plus-z-0.1m.json](results/cartesian-trajectory/2026-11-24/ur10e-plus-z-0.1m.json)：按 URScript movel 默认速度/加速度生成的 UR10e +Z 0.1 m 规划结果。
+- [results/cartesian-trajectory/2026-11-24/ur10e-joint-action-state.png](results/cartesian-trajectory/2026-11-24/ur10e-joint-action-state.png)：UR10e 笛卡尔运动时六关节 action/state 位置与速度时序图。
+- [results/cartesian-trajectory/2026-11-24/ur10e-joint-action-state-half-speed-accel.png](results/cartesian-trajectory/2026-11-24/ur10e-joint-action-state-half-speed-accel.png)：速度、加速度各减半后六关节 action/state 位置与速度时序图。
+- [results/cartesian-trajectory/2026-11-24/ur10e-plus-z-0.1m-half-speed-accel.json](results/cartesian-trajectory/2026-11-24/ur10e-plus-z-0.1m-half-speed-accel.json)：UR10e +Z 0.1 m、`0.125 m/s` 和 `0.6 m/s²` 的规划结果。
+- [results/cartesian-trajectory/2026-11-24/ur10e-plus-z-0.1m-half-speed-accel-inverse-dynamics.json](results/cartesian-trajectory/2026-11-24/ur10e-plus-z-0.1m-half-speed-accel-inverse-dynamics.json)：500 Hz 参考轨迹及每个采样点的六轴逆动力学前馈力矩。
+- [results/cartesian-trajectory/2026-11-24/ur10e-plus-z-0.1m-half-speed-accel-inverse-dynamics.csv](results/cartesian-trajectory/2026-11-24/ur10e-plus-z-0.1m-half-speed-accel-inverse-dynamics.csv)：关节 `q/qd/qdd`、逆动力学前馈和额定力矩占比逐点数据。
+- [results/cartesian-trajectory/2026-11-24/inverse-dynamics-validation.json](results/cartesian-trajectory/2026-11-24/inverse-dynamics-validation.json)：质量矩阵性质、PD/前馈 TCP 跟踪误差、饱和统计和 MCAP 消息计数。
+- [results/cartesian-trajectory/2026-11-24/ur10e-torque-pd-inverse-dynamics-results.md](results/cartesian-trajectory/2026-11-24/ur10e-torque-pd-inverse-dynamics-results.md)：汇总 UR10e 笛卡尔 IK 轨迹、力矩 PD 默认增益、逆动力学前馈模型和最终 MCAP 对照。
+- [results/cartesian-trajectory/2026-11-25/tracking-diagnostics.md](results/cartesian-trajectory/2026-11-25/tracking-diagnostics.md)：UR10e 逐步重放、单步探针、前馈加速度和物理步长对照。
+- [results/cartesian-trajectory/2026-11-25/computed-torque/results.md](results/cartesian-trajectory/2026-11-25/computed-torque/results.md)：同轨迹在线动力学补偿和计算力矩控制闭环对照。
+- [results/cartesian-trajectory/2026-11-24/ur10e-inverse-dynamics-torque.png](results/cartesian-trajectory/2026-11-24/ur10e-inverse-dynamics-torque.png)：最终前馈 MCAP 的六轴期望、反馈、请求和施加力矩图。
+- [scripts/plot_joint_tracking.py](scripts/plot_joint_tracking.py)：从速度参考版 MCAP 重绘六关节 action/state 时序图。
+- [outputs/turn_light_switch/2026-11-24/README.md](outputs/turn_light_switch/2026-11-24/README.md)：UR10e +Z 0.1 m 轨迹 MCAP 测试说明和执行边界。
+- [outputs/turn_light_switch/2026-11-24/d7f30d3daf67403b8459a313ee1268c1.mcap](outputs/turn_light_switch/2026-11-24/d7f30d3daf67403b8459a313ee1268c1.mcap)：turn_light_switch 环境下 UR10e 笛卡尔 +Z 轨迹 episode，含 action/state 和双 RGB。
+- [outputs/turn_light_switch/2026-11-24/27102722e6484998bba40221a2cce820.mcap](outputs/turn_light_switch/2026-11-24/27102722e6484998bba40221a2cce820.mcap)：UR10e +Z 轨迹启用关节速度参考后的 MCAP episode。
+- [outputs/turn_light_switch/2026-11-24/recording-verification.json](outputs/turn_light_switch/2026-11-24/recording-verification.json)：MCAP channel 消息计数和时间戳单调性核验。
+- [outputs/turn_light_switch/2026-11-24/velocity-reference-comparison.json](outputs/turn_light_switch/2026-11-24/velocity-reference-comparison.json)：仅位置参考与位置/速度参考两次 MCAP 的重建 TCP 超调对比。
+- [outputs/turn_light_switch/2026-11-24/3dd7ea29b1994544a348e483e713743f.mcap](outputs/turn_light_switch/2026-11-24/3dd7ea29b1994544a348e483e713743f.mcap)：UR10e +Z 0.1 m 速度和加速度减半后的 MCAP 测试 episode。
+- [tasks/turn_light_switch/recording_cartesian_x_015.yaml](tasks/turn_light_switch/recording_cartesian_x_015.yaml)：UR10e +X 0.15 m 任务的采集参数与运动文件引用。
+- [tasks/turn_light_switch/motion_cartesian_x_015.yaml](tasks/turn_light_switch/motion_cartesian_x_015.yaml)：UR10e +X 0.15 m 轨迹的 action 关键帧。
+- [tasks/turn_light_switch/recording_cartesian_test.yaml](tasks/turn_light_switch/recording_cartesian_test.yaml)：UR10e +Z 笛卡尔规划轨迹的 MCAP 测试录制配置。
+- [tasks/turn_light_switch/recording_cartesian_half_speed.yaml](tasks/turn_light_switch/recording_cartesian_half_speed.yaml)：UR10e +Z 测试速度/加速度减半后的 MCAP 录制配置。
+- [tasks/turn_light_switch/recording_inverse_dynamics_test.yaml](tasks/turn_light_switch/recording_inverse_dynamics_test.yaml)：UR10e 500 Hz 关节参考、在线计算力矩及双相机 MCAP 配置。
+- [outputs/turn_light_switch/2026-11-24/4ee778a3b00e4d27bc53412f24dcfe27.mcap](outputs/turn_light_switch/2026-11-24/4ee778a3b00e4d27bc53412f24dcfe27.mcap)：修正后 500 Hz 参考轨迹下的纯 PD 基线录制。
+- [outputs/turn_light_switch/2026-11-24/23ab339357844f6397c360d9091f0d65.mcap](outputs/turn_light_switch/2026-11-24/23ab339357844f6397c360d9091f0d65.mcap)：同轨迹下启用逆动力学前馈的最终 MCAP，含力矩分解通道。
+- [tasks/recording.template.yaml](tasks/recording.template.yaml)：任务侧仿真数据集录制配置模板。
 - [scripts/edit_robot_poses.py](scripts/edit_robot_poses.py)：启动本地顶视图摆位编辑器，拖动机器人夹具、调整朝向并保存预览配置。
+- [scripts/edit_switch_randomization.py](scripts/edit_switch_randomization.py)：在工作台俯视图中拖动范围框、设定开关位置随机化边界并保存到任务清单。
+- [outputs/turn_light_switch/2026-11-25/6e031956ad7546ac90b2aab806552ccb.mcap](outputs/turn_light_switch/2026-11-25/6e031956ad7546ac90b2aab806552ccb.mcap)：UR10e +X 0.15 m 任务场景双相机 episode。
+- [outputs/ur_light_switch/2026-11-27/collision-visual-audit.md](outputs/ur_light_switch/2026-11-27/collision-visual-audit.md)：turn_light_switch 开关与夹爪分别进行视觉/碰撞几何核验的方案、结论和限制。
+- [outputs/ur_light_switch/2026-11-27/collision-visual-audit.json](outputs/ur_light_switch/2026-11-27/collision-visual-audit.json)：开关与 Robotiq 2F-85 编译后几何包络和接触探针详细结果。
+- [outputs/ur_light_switch/2026-11-27/collision-visual-audit.log](outputs/ur_light_switch/2026-11-27/collision-visual-audit.log)：几何核验脚本运行输出及 MotrixSim 解析器警告。
+- [outputs/ur_light_switch/2026-11-27/contact-point-viewer/README.md](outputs/ur_light_switch/2026-11-27/contact-point-viewer/README.md)：闭合夹爪 TCP +Z 前端中点的 viewer 标记说明和用户命令。
+- [outputs/ur_light_switch/2026-11-27/contact-point-viewer/launch.log](outputs/ur_light_switch/2026-11-27/contact-point-viewer/launch.log)：MotrixSim viewer 窗口创建及场景同步日志。
+- [outputs/ur_light_switch/2026-11-27/contact-point-viewer/viewer.log](outputs/ur_light_switch/2026-11-27/contact-point-viewer/viewer.log)：补全指垫角点后的 viewer 启动日志。
+- [TCP 坐标轴预览日志](outputs/ur_light_switch/2026-11-27/contact-point-viewer/tcp-axes-viewer.log)：角点着色与坐标轴预览的启动记录。
+- [outputs/ur_light_switch/2026-11-27/precontact-to-contact-no-switch-collision/README.md](outputs/ur_light_switch/2026-11-27/precontact-to-contact-no-switch-collision/README.md)：seed 0 下开关碰撞关闭的预接触到接触段、逐步机器人碰撞查询结果和复现命令。
+- [outputs/ur_light_switch/2026-11-27/precontact-to-contact-no-switch-collision/precontact-to-contact.mcap](outputs/ur_light_switch/2026-11-27/precontact-to-contact-no-switch-collision/precontact-to-contact.mcap)：开关碰撞关闭时的预接触到接触平面 MCAP，含机器人状态、控制遥测、双路 RGB 和碰撞对事件。
+- [outputs/ur_light_switch/2026-11-27/precontact-to-contact-no-switch-collision/precontact-to-contact-summary.json](outputs/ur_light_switch/2026-11-27/precontact-to-contact-no-switch-collision/precontact-to-contact-summary.json)：接触段最终 TCP、开关状态、碰撞候选对数量及持续事件统计。
+- [outputs/ur_light_switch/2026-11-27/precontact-to-contact-no-switch-collision/run.log](outputs/ur_light_switch/2026-11-27/precontact-to-contact-no-switch-collision/run.log)：接触段 MCAP 录制执行日志和 MotrixSim 解析器警告。
+- [results/ur_light_switch/2026-11-27/flange-press-endpoint-20hz/README.md](results/ur_light_switch/2026-11-27/flange-press-endpoint-20hz/README.md)：闭合摇杆表面求交终点的一次完整脚本轨迹及 20 Hz MCAP 校验。
+- [results/ur_light_switch/2026-11-27/ursim-tool-feedback/result.yaml](results/ur_light_switch/2026-11-27/ursim-tool-feedback/result.yaml)：URSim 视觉 Agent 接触点观测与运动拒绝原因码的真实 Env 验收结果。
+- [outputs 产物清理盘点](wiki/research/outputs-inventory.md)：汇总 outputs 各目录用途、仓库文本引用及清理核对建议。

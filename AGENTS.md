@@ -12,9 +12,11 @@ URSim 用于搭建实验室 UR 设备对应的仿真场景，为在其他项目�
 - `assets/scenes/`：可复用的场景组合；`ur_workcell/` 预留给首个 UR 工作单元。
 - `assets/objects/`：可复用的工件、夹具和环境物体资产。
 - `assets/common/`：多个机器人或场景共用的材质、纹理等资源。
+- `check/`：统一质量入口及可复用的静态/资产完整性检查，与项目功能脚本分开存放。
 - `tasks/`：任务特有配置，可引用共享资产，不复制模型。
-- `scripts/`：场景检查、启动和资产转换等命令入口。
+- `scripts/`：场景运行和资产转换等项目命令入口。
 - `tests/`：场景配置、资产引用及加载约束的检查。
+- `results/`：审阅后需要长期引用的验证结果与证据索引。
 - `wiki/design/`：设计约定与技术决策。
 - `wiki/plan/`：实施计划。
 
@@ -25,14 +27,17 @@ URSim 用于搭建实验室 UR 设备对应的仿真场景，为在其他项目�
 - 未确认的 Motrixsim 配置和真机参数不得凭猜测填写；记录为待确认事项。
 - 资产可分发，但不允许修改；项目文档不要求记录资产来源。引入资产时应保留或核对其许可条款，确保与该约束一致。
 
-## Pending Project Details
+## Verification Proportionality and Termination
 
-以下信息目前没有足够的仓库依据，补充前需由项目维护者确认：
-
-- 各机器人和相机在仿真场景中的具体布局、相对位姿及传感器参数。
-- 机器人、相机、夹爪及环境模型各自适用的许可条款是否符合“允许分发、不允许修改”。
-- Motrixsim 0.10.0 的场景格式和加载入口。
-- 场景验证的成功标准，以及是否需要无界面/CI 加载验证。
+- Match verification depth to task scope and risk.
+- Define explicit acceptance criteria before implementation.
+- Prefer minimum sufficient verification.
+- Avoid redundant tests and unnecessary agent delegation.
+- Justify additional tests by concrete unresolved risks.
+- Stop once the acceptance criteria are satisfied.
+- Report out-of-scope uncertainties without blocking delivery.
+- Provide actionable, evidence-based conclusions.
+- Preserve mandatory safety checks.
 
 ## Code Rules
 
@@ -51,12 +56,15 @@ See [CODE_RULES.md](CODE_RULES.md)  for typing, design discipline, test code, 
 ## 产物路径
 
 - 运行实验、评估器、仿真和模型调用生成的产物必须写入仓库内的 `outputs/<task>/<date>/`，并在对应 blog/plan 记录中使用该相对路径。
+- 审阅后需要长期引用的结果归档到 `results/<task>/<date>/`，保留原始运行路径及证据链接。
 - 不要把正式产物、报告、图像、审计记录或验证日志写入 `/tmp`、用户 home 或其他系统临时目录。系统临时目录只允许保存进程运行时的短生命周期文件， 任务完成后应将需要保留的内容复制到项目 `outputs/`。
 - 产物中不得写入 API key、token 或其他凭据；命令可以从项目外的受控凭据文件 读取密钥，但日志和文档只记录配置名、模型名和 endpoint。
 
 ## Code Style & Quality
 
-- 格式化：`npm run format`（`ruff format` + `prettier`）。
-- License header：`npm run add-header`（Motphys 专有头，py 用 `#`，header 文本取自 `NOTICE`，幂等可反复跑）。
-- 检查 + 测试：`uv run --no-sync ruff check .`、`uv run --no-sync pytest`。
-- 提交前依次跑：`npm run format` → `uv run --no-sync ruff check .` → `uv run --no-sync pytest`。
+- 代码格式化：`npm run format`（`ruff format` + `prettier`）。
+- 新增源文件时，按项目规范使用 `npm run add-header` 添加 License Header。
+- 代码质量检查：`check/check_quality.sh`。
+- 测试：使用 `uv run --no-sync pytest`，根据变更范围和风险选择必要的测试。
+- 提交前完成格式化、质量检查及相关测试，不得绕过强制检查。
+- 遵循最小充分验证原则，满足验收标准后停止验证。
