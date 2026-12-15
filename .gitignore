@@ -7,6 +7,8 @@ __pycache__/
 
 # Generated simulation output
 output/
+/outputs/
+/results/
 logs/
 *.log
 
